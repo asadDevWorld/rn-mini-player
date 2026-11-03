@@ -1,5 +1,5 @@
 {
-  "name": "mini-player",
+  "name": "rn-mini-player",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
