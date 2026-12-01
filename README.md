@@ -2,7 +2,9 @@
 
 A music player showcase for React Native. A library of tracks, a persistent mini bar at the bottom that keeps playing while you browse, and one gesture that expands the bar into a full player: the artwork grows from the bar's thumbnail into a large square, the controls cross-fade, and the backdrop takes the track's colour. Scrub the progress bar, skip, shuffle, repeat, and see what is up next. Audio plays for real through expo-audio.
 
-_Demo video coming soon._
+https://github.com/user-attachments/assets/REPLACE-WITH-UPLOADED-DEMO
+
+_Demo recorded on the iOS Simulator: [docs/demo.mp4](docs/demo.mp4)._
 
 ## Run it
 
