@@ -99,12 +99,12 @@ export function PlayerSheet({ player, bottomInset, topInset }: Props) {
     <GestureDetector gesture={pan}>
       <Animated.View style={[styles.sheet, sheet]}>
         <LinearGradient colors={[track.tint, '#0B0C10']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-        <View style={styles.miniProgressTrack}>
+        <Animated.View style={[styles.miniProgressTrack, mini]}>
           <ProgressFill progress={player.progress} color="#FFFFFF" />
-        </View>
+        </Animated.View>
         <Animated.View style={[styles.miniRow, mini, miniProps]}>
           <Pressable style={styles.miniTap} onPress={open} accessibilityRole="button" accessibilityLabel="Open player">
-            <View style={styles.miniText}>
+            <View>
               <Text style={styles.miniTitle} numberOfLines={1}>{track.title}</Text>
               <Text style={styles.miniArtist} numberOfLines={1}>{track.artist}</Text>
             </View>
@@ -113,7 +113,7 @@ export function PlayerSheet({ player, bottomInset, topInset }: Props) {
             <Text style={styles.miniGlyph}>{player.playing ? '❚❚' : '▶'}</Text>
           </Pressable>
           <Pressable onPress={player.next} style={styles.miniButton} accessibilityRole="button" accessibilityLabel="Next">
-            <Text style={styles.miniGlyph}>⏭</Text>
+            <Text style={styles.miniGlyph}>{'⏭\uFE0E'}</Text>
           </Pressable>
         </Animated.View>
         <Animated.View style={[styles.full, { paddingTop: topInset + 16, paddingBottom: bottomInset + 16 }, full, fullProps]}>
@@ -129,13 +129,13 @@ export function PlayerSheet({ player, bottomInset, topInset }: Props) {
           <View style={styles.transport}>
             <Toggle label="⇄" active={player.shuffle} onPress={() => player.setShuffle(!player.shuffle)} a11y="Shuffle" />
             <Pressable onPress={player.previous} style={styles.transportButton} accessibilityRole="button" accessibilityLabel="Previous">
-              <Text style={styles.transportGlyph}>⏮</Text>
+              <Text style={styles.transportGlyph}>{'⏮\uFE0E'}</Text>
             </Pressable>
             <Pressable onPress={player.toggle} style={styles.playButton} accessibilityRole="button" accessibilityLabel={player.playing ? 'Pause' : 'Play'}>
               <Text style={styles.playGlyph}>{player.playing ? '❚❚' : '▶'}</Text>
             </Pressable>
             <Pressable onPress={player.next} style={styles.transportButton} accessibilityRole="button" accessibilityLabel="Next">
-              <Text style={styles.transportGlyph}>⏭</Text>
+              <Text style={styles.transportGlyph}>{'⏭\uFE0E'}</Text>
             </Pressable>
             <Toggle label="↻" active={player.repeat} onPress={() => player.setRepeat(!player.repeat)} a11y="Repeat" />
           </View>
@@ -229,7 +229,6 @@ const styles = StyleSheet.create({
   progressFill: { height: '100%' },
   miniRow: { position: 'absolute', top: 0, left: 0, right: 0, height: MINI_HEIGHT, flexDirection: 'row', alignItems: 'center', paddingLeft: MINI_ART + 22, paddingRight: 8 },
   miniTap: { flex: 1, height: '100%', justifyContent: 'center' },
-  miniText: { flex: 1 },
   miniTitle: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
   miniArtist: { color: 'rgba(255,255,255,0.7)', fontSize: 12, marginTop: 1 },
   miniButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

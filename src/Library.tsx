@@ -10,7 +10,7 @@ interface Props {
 }
 
 export function Library({ current, onPlay, topInset, bottomPad }: Props) {
-  const albums = Array.from(new Map(TRACKS.map((t) => [t.album, t])).values());
+  const albums = TRACKS.filter((t, i) => TRACKS.findIndex((o) => o.album === t.album) === i);
   return (
     <ScrollView contentContainerStyle={[styles.content, { paddingTop: topInset + 16, paddingBottom: bottomPad }]}>
       <Text style={styles.title}>Library</Text>
