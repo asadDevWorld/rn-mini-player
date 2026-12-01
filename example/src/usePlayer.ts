@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { useSharedValue, type SharedValue } from 'react-native-reanimated';
+import {
+  setAudioModeAsync,
+  useAudioPlayer,
+  useAudioPlayerStatus,
+} from 'expo-audio';
 import { TRACKS, type Track } from './data';
 
 export interface Player {
@@ -11,14 +14,13 @@ export interface Player {
   shuffle: boolean;
   repeat: boolean;
   duration: number;
-  /** 0..1, updated from playback status. */
-  progress: SharedValue<number>;
   position: number;
   play: (index: number) => void;
   toggle: () => void;
   next: () => void;
   previous: () => void;
-  seek: (fraction: number) => void;
+  /** Seek to a time in seconds. */
+  seek: (seconds: number) => void;
   setShuffle: (v: boolean) => void;
   setRepeat: (v: boolean) => void;
 }
@@ -28,9 +30,10 @@ export function usePlayer(): Player {
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState(false);
   const track = index >= 0 ? (TRACKS[index] ?? null) : null;
-  const player = useAudioPlayer(track ? { uri: track.uri } : null, { updateInterval: 250 });
+  const player = useAudioPlayer(track ? { uri: track.uri } : null, {
+    updateInterval: 250,
+  });
   const status = useAudioPlayerStatus(player);
-  const progress = useSharedValue(0);
 
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
@@ -41,12 +44,6 @@ export function usePlayer(): Player {
       player.play();
     }
   }, [track, player]);
-
-  useEffect(() => {
-    if (status.duration > 0) {
-      progress.value = status.currentTime / status.duration;
-    }
-  }, [status.currentTime, status.duration, progress]);
 
   const next = useCallback(() => {
     setIndex((i) => {
@@ -89,12 +86,10 @@ export function usePlayer(): Player {
   }, [status.playing, player]);
 
   const seek = useCallback(
-    (fraction: number) => {
-      if (status.duration > 0) {
-        player.seekTo(fraction * status.duration);
-      }
+    (seconds: number) => {
+      player.seekTo(seconds);
     },
-    [status.duration, player]
+    [player]
   );
 
   return useMemo(
@@ -107,7 +102,6 @@ export function usePlayer(): Player {
       repeat,
       duration: status.duration,
       position: status.currentTime,
-      progress,
       play: setIndex,
       toggle,
       next,
@@ -116,6 +110,18 @@ export function usePlayer(): Player {
       setShuffle,
       setRepeat,
     }),
-    [track, index, status.playing, status.duration, status.currentTime, shuffle, repeat, progress, toggle, next, previous, seek]
+    [
+      track,
+      index,
+      status.playing,
+      status.duration,
+      status.currentTime,
+      shuffle,
+      repeat,
+      toggle,
+      next,
+      previous,
+      seek,
+    ]
   );
 }
